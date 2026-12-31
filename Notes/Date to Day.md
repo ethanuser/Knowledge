@@ -1,6 +1,7 @@
 ---
 aliases:
   - Doomsday Rule
+status: solid
 created: 2023-10-29
 modified: 2026-04-15
 ---
@@ -12,7 +13,7 @@ modified: 2026-04-15
 ## $\displaystyle d\equiv f\left( {\left\lfloor \frac{Y}{100}\right\rfloor} \right)+g(\text{mod}(Y,100))+D-D_{D}~\left(\text{mod }7\right)$
 * $\displaystyle d$ is the day in number form
 	* Sunday = 0 (Noneday)
-	* Monday = 1 (Oneday
+	* Monday = 1 (Oneday)
 	* Tuesday = 2 (Twosday)
 	* Wednesday = 3 (Triday)
 	* Thursday = 4 (Foursday)
@@ -48,7 +49,7 @@ $$
 	11. 7
 	12. 12
 * E.g: What day was August 15th, 1930?
-*$$
+* $$
 \begin{align}
 d &\equiv f\left( {\left\lfloor \frac{1930}{100}\right\rfloor} \right)+g(\text{mod}\left(Y,100\right))+\cancelto{ \cancelto{ 0 }{ 7 } }{ 15-8 }~\left(\text{mod }7\right) \\
 &= \cancelto{ \cancelto{ 5 }{ 12 } }{ 3+9 }+0 \\
@@ -63,7 +64,7 @@ $$
 ## Dooms Days
 These are dates that all share the same day throughout the year
 * 1/3 (1/4 [[leap year]])
-* 2/7 (2/1 leap year)
+* 2/28 (2/29 leap year)
 * 3/14
 * 4/4
 * 5/9

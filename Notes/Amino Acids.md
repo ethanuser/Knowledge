@@ -1,4 +1,5 @@
 ---
+status: solid
 created: 2023-08-12
 modified: 2026-04-15
 ---
@@ -6,6 +7,7 @@ modified: 2026-04-15
 ## Topics
 * [[Amino Acid Structure]]
 * [[Amino Acid Synthesis]]
+* [[Amino Acid Diseases]]
 ## Types
 * [[Aliphatic Amino Acids]]
 * [[Aromatic Amino Acids]]
@@ -14,6 +16,9 @@ modified: 2026-04-15
 * [[Basic Amino Acids]]
 * [[Acidic Amino Acids]]
 * [[Amide Amino Acids]]
+* [[Essential Amino Acids]]
+* [[Glucogenic Amino Acids]]
+* [[Ketogenic Amino Acids]]
 ## Polarity
 * [[Nonpolar Amino Acids]]
 * [[Polar Amino Acids]]

@@ -1,7 +1,8 @@
 ---
 aliases:
-  - Erikson's Theory of Psychosocial Development
+  - 'Erikson''s Theory of Psychosocial Development'
   - Psychosocial Development
+status: draft
 created: 2024-01-27
 modified: 2026-04-23
 ---

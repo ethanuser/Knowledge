@@ -2,6 +2,7 @@
 aliases:
   - Scalar Product
   - Inner Product
+status: draft
 created: 2023-10-29
 modified: 2026-04-15
 ---
@@ -16,6 +17,5 @@ modified: 2026-04-15
 * Dot products are distributive
 # Linear Algebra
 ## $\displaystyle \mathbf{A}\cdot \mathbf{B}=\mathbf{A}^{\intercal}\mathbf{B}$
-* 
 # Quantum Mechanics
 ## $\displaystyle \braket{ \Psi_{m}, \Psi_{n} }=\braket{ \Psi_{m} | \Psi_{n} }=\int_{-\infty}^{\infty} \Psi_{m}^{*}(x)\Psi_{n}(x) \, \mathrm{d}x$

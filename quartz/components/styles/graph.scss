@@ -31,7 +31,6 @@
       border-radius: 4px;
       background-color: transparent;
       transition: background-color 0.5s ease;
-      cursor: pointer;
       &:hover {
         background-color: var(--lightgray);
       }
@@ -46,28 +45,131 @@
     width: 100vw;
     height: 100%;
     backdrop-filter: blur(4px);
+    background: rgba(0, 0, 0, 0.35);
     display: none;
     overflow: hidden;
 
     &.active {
-      display: inline-block;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    & > .global-graph-container {
+    & > .global-graph-modal {
+      position: relative;
+      height: 82vh;
+      width: 82vw;
+      display: flex;
+      flex-direction: column;
       border: 1px solid var(--lightgray);
       background-color: var(--light);
-      border-radius: 5px;
+      border-radius: 8px;
       box-sizing: border-box;
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      height: 80vh;
-      width: 80vw;
+      overflow: hidden;
 
       @media all and not ($desktop) {
-        width: 90%;
+        width: 94vw;
+        height: 86vh;
       }
     }
+
+    .global-graph-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      padding: 0.5rem 0.75rem;
+      border-bottom: 1px solid var(--lightgray);
+      background: var(--light);
+      z-index: 2;
+    }
+
+    .global-graph-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      align-items: center;
+    }
+
+    .graph-legend-pill {
+      --pill-color: var(--tag-color-light, var(--secondary));
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.16rem 0.5rem;
+      font-size: 0.75rem;
+      font-family: var(--headerFont);
+      font-weight: 600;
+      border-radius: 999px;
+      border: 1px solid var(--lightgray);
+      background: transparent;
+      color: var(--darkgray);
+      cursor: pointer;
+
+      .legend-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--pill-color);
+      }
+
+      &:hover {
+        border-color: var(--pill-color);
+      }
+
+      &.active {
+        border-color: var(--pill-color);
+        background: color-mix(in srgb, var(--pill-color) 18%, transparent);
+        color: var(--dark);
+      }
+    }
+
+    .global-graph-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-left: auto;
+    }
+
+    .graph-stub-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.8rem;
+      color: var(--darkgray);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .global-graph-close {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--lightgray);
+      background: transparent;
+      color: var(--dark);
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      &:hover {
+        background: var(--lightgray);
+      }
+    }
+
+    .global-graph-container {
+      flex: 1 1 auto;
+      position: relative;
+      width: 100%;
+      min-height: 0;
+    }
   }
+}
+
+:root[saved-theme="dark"] .graph .global-graph-outer .graph-legend-pill {
+  --pill-color: var(--tag-color-dark, var(--secondary));
 }

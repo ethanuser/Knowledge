@@ -18,7 +18,7 @@ import { Text, Graphics, Application, Container, Circle } from "pixi.js"
 import { Group as TweenGroup, Tween as Tweened } from "@tweenjs/tween.js"
 import { registerEscapeHandler, removeAllChildren } from "./util"
 import { FullSlug, SimpleSlug, getFullSlug, resolveRelative, simplifySlug } from "../../util/path"
-import { OBSIDIAN_PATH_COLORS, OBSIDIAN_TAG_COLORS, getObsidianTagColor } from "../../util/graphColors"
+import { OBSIDIAN_PATH_COLORS, getObsidianTagColor } from "../../util/graphColors"
 import { D3Config } from "../Graph"
 
 type GraphicsInfo = {
@@ -32,6 +32,8 @@ type NodeData = {
   id: SimpleSlug
   text: string
   tags: string[]
+  status?: string
+  isEmpty?: boolean
 } & SimulationNodeDatum
 
 type SimpleLinkData = {
@@ -76,14 +78,14 @@ type StoredNodePosition = {
   y: number
 }
 
-function getGroupColorForNode(d: NodeData): string | undefined {
+function getGroupColorForNode(d: NodeData, isDark: boolean): string | undefined {
   const nodeId = d.id.toLowerCase()
   if (nodeId.startsWith("tags/")) {
-    return OBSIDIAN_TAG_COLORS[nodeId.substring(5)]
+    return getObsidianTagColor(nodeId.substring(5), isDark)
   }
 
   for (const tag of d.tags) {
-    const color = getObsidianTagColor(tag)
+    const color = getObsidianTagColor(tag, isDark)
     if (color) return color
   }
 
@@ -293,11 +295,14 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
   }
 
   const nodes = [...neighbourhood].map((url) => {
-    const text = url.startsWith("tags/") ? "#" + url.substring(5) : (data.get(url)?.title ?? url)
+    const entry = data.get(url)
+    const text = url.startsWith("tags/") ? "#" + url.substring(5) : (entry?.title ?? url)
     return {
       id: url,
       text,
-      tags: data.get(url)?.tags ?? [],
+      tags: entry?.tags ?? [],
+      status: entry?.status,
+      isEmpty: entry?.isEmpty,
     }
   })
   const graphData: { nodes: NodeData[]; links: LinkData[] } = {
@@ -358,6 +363,8 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
     {} as Record<(typeof cssVars)[number], string>,
   )
 
+  const isDarkTheme = document.documentElement.getAttribute("saved-theme") === "dark"
+
   // calculate color
   const color = (d: NodeData) => {
     const isCurrent = d.id === slug
@@ -365,7 +372,7 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
       return computedStyleMap["--secondary"]
     }
 
-    const groupColor = getGroupColorForNode(d)
+    const groupColor = getGroupColorForNode(d, isDarkTheme)
     if (groupColor) {
       return groupColor
     }
@@ -695,25 +702,64 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
     )
   }
 
+  // Interactive filter state for global graph (subject pill + hide stubs)
+  const modalRoot = isGlobalGraph ? graph.closest(".global-graph-outer") : null
+  const getActiveFilter = () => {
+    if (!modalRoot) return { subject: "", hideStubs: false }
+    const activePill = modalRoot.querySelector(".graph-legend-pill.active") as HTMLElement | null
+    const hideStubsEl = modalRoot.querySelector(".graph-hide-stubs") as HTMLInputElement | null
+    return {
+      subject: (activePill?.dataset.subject ?? "").toLowerCase(),
+      hideStubs: hideStubsEl?.checked ?? false,
+    }
+  }
+
   let stopAnimation = false
   function animate(time: number) {
     if (stopAnimation) return
+    const { subject, hideStubs } = getActiveFilter()
+    const visibleIds = new Set<string>()
     for (const n of nodeRenderData) {
-      const { x, y } = n.simulationData
+      const sd = n.simulationData
+      const isStub = sd.isEmpty || sd.status === "stub"
+      const matchesSubject =
+        !subject ||
+        sd.id.toLowerCase() === `tags/${subject}` ||
+        sd.tags.some((t) => t.toLowerCase() === subject)
+      const showNode = (!hideStubs || !isStub) && matchesSubject
+      if (showNode) visibleIds.add(sd.id)
+
+      n.gfx.visible = !hideStubs || !isStub
+      n.label.visible = !hideStubs || !isStub
+      const { x, y } = sd
       if (!x || !y) continue
       n.gfx.position.set(x + width / 2, y + height / 2)
       if (n.label) {
         n.label.position.set(x + width / 2, y + height / 2)
       }
+      if (subject && hoveredNodeId === null) {
+        n.gfx.alpha = matchesSubject ? 1 : 0.1
+        if (!matchesSubject) n.label.alpha = 0
+      } else if (hoveredNodeId === null) {
+        n.gfx.alpha = 1
+      }
     }
 
     for (const l of linkRenderData) {
       const linkData = l.simulationData
+      const srcHidden = hideStubs && (linkData.source.isEmpty || linkData.source.status === "stub")
+      const dstHidden = hideStubs && (linkData.target.isEmpty || linkData.target.status === "stub")
       l.gfx.clear()
+      if (srcHidden || dstHidden) continue
+      let edgeAlpha = l.alpha
+      if (subject && hoveredNodeId === null) {
+        const incident = visibleIds.has(linkData.source.id) && visibleIds.has(linkData.target.id)
+        edgeAlpha = incident ? 0.75 : 0.04
+      }
       l.gfx.moveTo(linkData.source.x! + width / 2, linkData.source.y! + height / 2)
       l.gfx
         .lineTo(linkData.target.x! + width / 2, linkData.target.y! + height / 2)
-        .stroke({ alpha: l.alpha, width: linkThickness, color: l.color })
+        .stroke({ alpha: edgeAlpha, width: linkThickness, color: l.color })
     }
 
     tweens.forEach((t) => t.update(time))
@@ -819,6 +865,31 @@ document.addEventListener("nav", async (e: CustomEventMap["nav"]) => {
   Array.from(containerIcons).forEach((icon) => {
     icon.addEventListener("click", renderGlobalGraph)
     window.addCleanup(() => icon.removeEventListener("click", renderGlobalGraph))
+  })
+
+  const closeButtons = document.getElementsByClassName("global-graph-close")
+  Array.from(closeButtons).forEach((btn) => {
+    btn.addEventListener("click", hideGlobalGraph)
+    window.addCleanup(() => btn.removeEventListener("click", hideGlobalGraph))
+  })
+
+  const legendPills = document.querySelectorAll(".global-graph-outer .graph-legend-pill")
+  legendPills.forEach((pill) => {
+    const onPillClick = () => {
+      const el = pill as HTMLElement
+      const alreadyActive = el.classList.contains("active")
+      const modal = el.closest(".global-graph-outer")
+      if (!modal) return
+      modal.querySelectorAll(".graph-legend-pill").forEach((p) => p.classList.remove("active"))
+      if (alreadyActive && el.dataset.subject !== "") {
+        const allPill = modal.querySelector('.graph-legend-pill[data-subject=""]')
+        allPill?.classList.add("active")
+      } else {
+        el.classList.add("active")
+      }
+    }
+    pill.addEventListener("click", onPillClick)
+    window.addCleanup(() => pill.removeEventListener("click", onPillClick))
   })
 
   document.addEventListener("keydown", shortcutHandler)

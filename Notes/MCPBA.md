@@ -1,5 +1,8 @@
 ---
-alias: meta-Chloroperoxybenzoic Acid, m-CPBA
+aliases:
+  - meta-Chloroperoxybenzoic Acid
+  - m-CPBA
+status: draft
 created: 2023-08-20
 modified: 2026-04-15
 ---

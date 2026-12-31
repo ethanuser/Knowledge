@@ -1,5 +1,7 @@
 ---
-alias: Lutenizing Hormone
+aliases:
+  - Lutenizing Hormone
+status: draft
 created: 2023-08-20
 modified: 2026-04-15
 ---

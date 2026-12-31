@@ -1,6 +1,7 @@
 ---
 aliases:
   - Transfer Function
+status: draft
 created: 2025-07-22
 modified: 2026-04-15
 ---
@@ -13,4 +14,3 @@ modified: 2026-04-15
 * Shifts the phase response
 ## $\displaystyle y(t)=\lvert H(j{\omega}_{0})\rvert e^{j(\omega t+\angle H(j{\omega}_{0}))}$
 * For $\displaystyle x(t)=e^{j{\omega}_{0}t}$
-* 

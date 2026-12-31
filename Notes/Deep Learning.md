@@ -1,6 +1,7 @@
 ---
 aliases:
   - Neural Networks
+status: solid
 created: 2025-04-03
 modified: 2026-04-15
 ---
@@ -36,4 +37,4 @@ A [[supervised learning]] technique that uses multiple [[perceptron]] units for 
 * [[Kohonen Network]]
 * [[SVM]]
 * [[Neural Turing Machine]]
-## $\displaystyle h_{\Theta(\boldsymbol{X})}=$
+## $\displaystyle h_{\Theta}(\boldsymbol{X}) = g(\Theta^{\top} \boldsymbol{X})$

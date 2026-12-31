@@ -3,6 +3,7 @@ aliases:
   - Average
   - Expected Value
   - Expectation
+status: solid
 created: 2023-10-06
 modified: 2026-04-23
 ---

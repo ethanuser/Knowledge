@@ -2,14 +2,15 @@
 aliases:
   - Markov Process
   - Markov Model
+status: draft
 created: 2025-04-03
 modified: 2026-04-15
 ---
 #Computers 
-A model that tries to predict the next future state given one future state (one in the case of 1st-order Markov models)
+A model that predicts the next state given only the current state (for a 1st-order Markov model)
 ## $\displaystyle \pi_{i}=P(X_{1}=i)$
 * Called the initial probability
-## $\displaystyle q_{ij}=P(X_{t+t}=i|X_{t}=j)$
+## $\displaystyle q_{ij}=P(X_{t+1}=i|X_{t}=j)$
 * Called the transition probability
 * The probability that the future state is $\displaystyle i$ given the current state is $\displaystyle j$
 $$
@@ -25,8 +26,8 @@ q_{11} & \ldots  & q_{1K}
 \end{bmatrix}
 $$
 
-## $\displaystyle p_{t}(i)=P(X_{t}=i)=\sum_{j}p_{t-1}(j)q_{ij}=$
-## $\displaystyle \hat{\theta}=$
+## $\displaystyle p_{t}(i)=P(X_{t}=i)=\sum_{j}p_{t-1}(j)q_{ij}$
+## $\displaystyle \hat{\theta}_{ij} = \frac{N_{ij}}{\sum_{k} N_{ik}}$
 ### Time Complexity
 # Training
 * Viterbi Algorithm

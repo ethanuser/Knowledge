@@ -1,6 +1,7 @@
 ---
 aliases:
   - Quantum Physics
+status: solid
 created: 2023-08-12
 modified: 2026-04-15
 ---

@@ -10,6 +10,7 @@ interface Item {
   content: string
   tags: string[]
   aliases: string[]
+  status?: string
   [key: string]: any
 }
 
@@ -106,6 +107,10 @@ const tokenizeTerm = (term: string) => {
   return tokens.sort((a, b) => b.length - a.length) // always highlight longest terms first
 }
 
+function escapeRegExp(str: string): string {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+}
+
 function highlight(searchTerm: string, text: string, trim?: boolean) {
   const tokenizedTerms = tokenizeTerm(searchTerm)
   let tokenizedText = text.split(/\s+/).filter((t) => t !== "")
@@ -135,10 +140,9 @@ function highlight(searchTerm: string, text: string, trim?: boolean) {
 
   const slice = tokenizedText
     .map((tok) => {
-      // see if this tok is prefixed by any search terms
       for (const searchTok of tokenizedTerms) {
         if (tok.toLowerCase().includes(searchTok.toLowerCase())) {
-          const regex = new RegExp(searchTok.toLowerCase(), "gi")
+          const regex = new RegExp(escapeRegExp(searchTok), "gi")
           return tok.replace(regex, `<span class="highlight">$&</span>`)
         }
       }
@@ -166,7 +170,8 @@ function highlightHTML(searchTerm: string, el: HTMLElement) {
   const highlightTextNodes = (node: Node, term: string) => {
     if (node.nodeType === Node.TEXT_NODE) {
       const nodeText = node.nodeValue ?? ""
-      const regex = new RegExp(term.toLowerCase(), "gi")
+      if (!term) return
+      const regex = new RegExp(escapeRegExp(term), "gi")
       const matches = nodeText.match(regex)
       if (!matches || matches.length === 0) return
       const spanContainer = document.createElement("span")
@@ -321,6 +326,7 @@ async function setupSearch(searchElement: Element, currentSlug: FullSlug, data: 
       content: highlight(term, data[slug].content ?? "", true),
       tags: highlightTags(term.substring(1), data[slug].tags),
       aliases: highlightAliases(term, data[slug].aliases),
+      status: data[slug].status,
     }
   }
 
@@ -360,13 +366,17 @@ async function setupSearch(searchElement: Element, currentSlug: FullSlug, data: 
     return new URL(resolveRelative(currentSlug, slug), location.toString())
   }
 
-  const resultToHTML = ({ slug, title, content, tags, aliases }: Item) => {
+  const resultToHTML = ({ slug, title, content, tags, aliases, status }: Item) => {
     const htmlTags = tags.length > 0 ? `<ul class="tags">${tags.join("")}</ul>` : ``
     const htmlAliases =
       aliases.length > 0
         ? `<div class="aliases-container">${aliases
             .map((alias) => `<span class="alias-badge">${alias}</span>`)
             .join("")}</div>`
+        : ``
+    const statusBadge =
+      status && ["solid", "draft", "stub"].includes(status)
+        ? `<span class="search-status-badge status-${status}">${status}</span>`
         : ``
     const itemTile = document.createElement("a")
     itemTile.classList.add("result-card")
@@ -375,6 +385,7 @@ async function setupSearch(searchElement: Element, currentSlug: FullSlug, data: 
     itemTile.innerHTML = `
       <div class="result-card-header">
         <h3 class="card-title">${title}</h3>
+        ${statusBadge}
       </div>
       ${htmlAliases}
       ${htmlTags}
@@ -456,14 +467,14 @@ async function setupSearch(searchElement: Element, currentSlug: FullSlug, data: 
     )
 
     // Highlight aliases in preview if they match
-    const matchingAliases = data[slug].aliases.filter((a) =>
+    const matchingAliases = data[slug].aliases.filter((a: string) =>
       a.toLowerCase().includes(currentSearchTerm.toLowerCase()),
     )
     if (matchingAliases.length > 0) {
       const aliasNotice = document.createElement("div")
       aliasNotice.classList.add("preview-alias-notice")
       aliasNotice.innerHTML = `matching alias: ${matchingAliases
-        .map((a) => `<span class="highlight">${a}</span>`)
+        .map((a: string) => `<span class="highlight">${a}</span>`)
         .join(", ")}`
       innerDiv.unshift(aliasNotice)
     }
@@ -537,13 +548,14 @@ async function setupSearch(searchElement: Element, currentSlug: FullSlug, data: 
     ])
     const finalResults = [...allIds].map((id) => formatForDisplay(currentSearchTerm, id))
     
-    // Deprioritize notes so they appear at the bottom of search results
+    // Keep non-Notes ahead of Notes, and rank solid > draft > stub within the same tier
+    const statusRank = (st?: string) => (st === "solid" ? 0 : st === "draft" ? 1 : st === "stub" ? 2 : 1)
     finalResults.sort((a, b) => {
       const aIsNote = a.slug.startsWith("Notes/") || a.slug.startsWith("notes/")
       const bIsNote = b.slug.startsWith("Notes/") || b.slug.startsWith("notes/")
       if (aIsNote && !bIsNote) return 1
       if (!aIsNote && bIsNote) return -1
-      return 0
+      return statusRank(a.status) - statusRank(b.status)
     })
 
     await displayResults(finalResults)
@@ -571,14 +583,18 @@ async function fillDocument(data: ContentIndex) {
   let id = 0
   const promises: Array<Promise<unknown>> = []
   for (const [slug, fileData] of Object.entries<ContentDetails>(data)) {
+    const docId = id++
+    // Skip completely empty stubs from search results while keeping docId aligned with idDataMap
+    if (fileData.isEmpty) continue
     promises.push(
-      index.addAsync(id++, {
-        id,
+      index.addAsync(docId, {
+        id: docId,
         slug: slug as FullSlug,
         title: fileData.title,
         content: fileData.content,
         tags: fileData.tags,
         aliases: fileData.aliases,
+        status: fileData.status,
       }),
     )
   }

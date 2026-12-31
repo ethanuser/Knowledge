@@ -1,4 +1,5 @@
 ---
+status: draft
 created: 2024-01-27
 modified: 2026-04-15
 ---
@@ -7,4 +8,3 @@ modified: 2026-04-15
 ## Examples
 * $\displaystyle \frac{0}{0}$
 * $\displaystyle 1^{\infty}$
-* 

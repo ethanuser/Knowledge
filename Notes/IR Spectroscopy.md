@@ -1,5 +1,7 @@
 ---
-alias: Infrared Spectroscopy
+aliases:
+  - Infrared Spectroscopy
+status: solid
 created: 2023-08-29
 modified: 2026-04-15
 ---

@@ -1,5 +1,7 @@
 ---
-alias: Lateral Geniculate Nucleus
+aliases:
+  - Lateral Geniculate Nucleus
+status: stub
 created: 2023-08-20
 modified: 2026-04-15
 ---

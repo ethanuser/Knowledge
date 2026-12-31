@@ -1,6 +1,7 @@
 ---
 aliases:
   - Wave Velocities
+status: draft
 created: 2024-01-27
 modified: 2026-04-15
 ---
@@ -11,7 +12,7 @@ modified: 2026-04-15
 * $T$ is tension
 * $\mu$ is linear mass density
 # Longitudinal Waves
-## $v_{\text{sound in air}}=\sqrt{\frac{B}{\rho}}=331K^{\degree}\sqrt{\frac{T}{273K^{\degree}}}$$v_{\text{sound}}=\sqrt{\frac{B}{\rho}}=331K^{\degree}\sqrt{\frac{T}{273K^{\degree}}}$
+## $v_{\text{sound in air}}=\sqrt{\frac{B}{\rho}}\approx 331\,\mathrm{m/s}\sqrt{\frac{T}{273\,\mathrm{K}}}$
 * $B$ is the [[bulk modulus]]
 * $\rho$ is the volume mass density
 * $T$ is the air temperature

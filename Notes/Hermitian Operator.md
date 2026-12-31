@@ -1,11 +1,12 @@
 ---
+status: solid
 created: 2023-10-29
 modified: 2026-04-15
 ---
 #Physics 
 ## Topics
 * [[Hermitian Matrix]]
-* [[Antihermatian Matrix]]
+* [[Antihermitian Matrix]]
 ## $\displaystyle H=H^{^{\dagger}}$
 * $\displaystyle H$ is considered a hermitian operator if it satisfies the above
 * $\displaystyle H^{^{\dagger}}$ is the [[Hermitian conjugate]] of $\displaystyle H$

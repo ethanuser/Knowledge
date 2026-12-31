@@ -1,9 +1,33 @@
 ---
+status: solid
 created: 2025-10-27
 modified: 2026-04-15
 ---
 #Math 
 [How to choose a statistical test](https://www.statsols.com/articles/types-of-statistical-tests)
+
+## Quick Decision Tree
+```mermaid
+flowchart TD
+  START["Compare Group Means"] --> G{"How many groups?"}
+  G -->|"2 groups"| P2{"Same subjects (paired)?"}
+  P2 -->|"Yes"| N2P{"Differences normal?"}
+  N2P -->|"Yes"| PT["Paired t-test"]
+  N2P -->|"No"| WX["Wilcoxon Signed-Rank"]
+  P2 -->|"No"| N2U{"Groups normal?"}
+  N2U -->|"No"| MW["Mann-Whitney U"]
+  N2U -->|"Yes"| EV{"Equal variance?"}
+  EV -->|"Yes"| UT["Unpaired Student t-test"]
+  EV -->|"No"| WT["Welch's t-test"]
+  G -->|"3+ groups"| P3{"Same subjects (repeated)?"}
+  P3 -->|"Yes"| N3R{"Normal + sphericity?"}
+  N3R -->|"Yes"| RMAN["Repeated-Measures ANOVA"]
+  N3R -->|"No"| FR["Friedman Test"]
+  P3 -->|"No"| N3I{"Groups normal?"}
+  N3I -->|"Yes"| AN["One-Way ANOVA"]
+  N3I -->|"No"| KW["Kruskal-Wallis Test"]
+```
+
 # Broader Categories
 * [[Student t-test]]
 
@@ -24,7 +48,7 @@ Assume variances between groups are equal
 * [[Unpaired t-test]]
 #### Each Group Normal But Variances Not Equal
 * [[Welch's t-test]]
-* [[Unpaired t-test with Welch's Correction]] (Parametric Test)
+* [[Welch's t-test|Unpaired t-test with Welch's Correction]] (Parametric Test)
 #### One or Both Groups Non-Normal
 * [[Mann-Whitney Test]] (Nonparametric Test)
 ## >2 Groups (e.g. Drug A vs. Drug B vs Drug C)

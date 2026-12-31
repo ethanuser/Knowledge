@@ -1,6 +1,7 @@
 ---
 aliases:
   - Magnetic Dipole Moment
+status: solid
 created: 2023-09-16
 modified: 2026-04-15
 ---
@@ -10,7 +11,7 @@ modified: 2026-04-15
 * [[Polarization]]
 ## $\displaystyle \vec{\mu}=q\vec{d}$
 * $\displaystyle \mu$ is the dipole moment in [[debye]]
-* $\displaystyle q$ is the magnitude of the separated charge in [[Coloumbs]]
+* $\displaystyle q$ is the magnitude of the separated charge in [[Coulomb|Coulombs]]
 * $\displaystyle \vec{d}$ is a vector pointing from $\displaystyle q_{-}$ to $\displaystyle q_{}$
 # Electromagnetism
 ## $\displaystyle \vec{p}=\sum_{i = 1}^{n}q_{i}\vec{r}_{i}'$

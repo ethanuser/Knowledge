@@ -1,4 +1,5 @@
 ---
+status: solid
 created: 2024-01-27
 modified: 2026-04-15
 ---
@@ -15,13 +16,9 @@ modified: 2026-04-15
 ## Attitude Theories
 * Functional Attitude Theory
 	* Knowledge
-		* 
 	* Ego Expression
-		* 
 	* Adaptation
-		* 
 	* Ego Defense
-		* 
 * Learning Theory
 * Elaboration Likelihood Model
 	* Central Route Processing

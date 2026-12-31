@@ -1,4 +1,5 @@
 ---
+status: draft
 created: 2023-08-12
 modified: 2026-04-15
 ---
@@ -10,7 +11,7 @@ modified: 2026-04-15
 * [[Heaviside-Lorentz]]
 ## Units
 * [[Joule]] ($\displaystyle \mathrm{J}$)
-* [[Coloumb]] ($\displaystyle C$)
+* [[Coulomb]] ($\displaystyle C$)
 * [[Elementary Charge]] ($\displaystyle e$)
 * [[Tesla]]
 * [[Gray]] (Gy)

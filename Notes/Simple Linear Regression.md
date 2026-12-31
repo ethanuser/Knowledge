@@ -1,4 +1,5 @@
 ---
+status: solid
 created: 2025-02-09
 modified: 2026-04-15
 ---
@@ -26,7 +27,6 @@ modified: 2026-04-15
 * If $\displaystyle \mathbf{X}^{^{\top}}\mathbf{X}$ is not invertible, this happens both/either because
 	* $\displaystyle  N<D$, or there are fewer data points than features
 	* $\displaystyle \mathbf{X}$ is not linearly independent, in which case 
-* 
 ## $\displaystyle SE(\hat{\beta}_{0})=\sigma\sqrt{ \frac{1}{n}+\frac{\bar{x}^{2}}{\sum_{i}(x_{i}-\bar{x})^{2}} }$
 * $\displaystyle \sigma$ is the variance in $\displaystyle \hat{y}$
 * $\displaystyle \bar{x}$ is the average value of our sample

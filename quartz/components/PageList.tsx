@@ -3,7 +3,7 @@ import { QuartzPluginData } from "../plugins/vfile"
 import { Date, getDate } from "./Date"
 import { QuartzComponent, QuartzComponentProps } from "./types"
 import { GlobalConfiguration } from "../cfg"
-import { getObsidianTagColor } from "../util/graphColors"
+import { getTagStyleVars } from "../util/graphColors"
 
 export type SortFn = (f1: QuartzPluginData, f2: QuartzPluginData) => number
 
@@ -53,6 +53,19 @@ export function byDateAndAlphabeticalFolderFirst(cfg: GlobalConfiguration): Sort
   }
 }
 
+function isEffectivelyEmpty(page: QuartzPluginData): boolean {
+  if (isFolderPath(page.slug ?? "")) return false
+  const text = (page.text ?? "").trim()
+  if (!text) return true
+  const nonTag = text
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter((l) => l.length > 0 && !/^(#[A-Za-z][A-Za-z0-9_/-]*\s*)+$/.test(l))
+    .join(" ")
+    .trim()
+  return nonTag.length === 0
+}
+
 type Props = {
   limit?: number
   sort?: SortFn
@@ -70,6 +83,8 @@ export const PageList: QuartzComponent = ({ cfg, fileData, allFiles, limit, sort
       {list.map((page) => {
         const title = page.frontmatter?.title
         const tags = page.frontmatter?.tags ?? []
+        const status = (page.frontmatter?.status ?? "").toString().toLowerCase()
+        const empty = isEffectivelyEmpty(page)
         const createdSortValue =
           page.dates?.created?.getTime() ?? (page.dates ? getDate(cfg, page)?.getTime() : undefined) ?? 0
         const titleSortValue = (title ?? "").toLowerCase()
@@ -81,6 +96,9 @@ export const PageList: QuartzComponent = ({ cfg, fileData, allFiles, limit, sort
             data-sort-created={String(createdSortValue)}
             data-sort-title={titleSortValue}
             data-sort-tag={tagSortValue}
+            data-tags={tags.map((t) => t.toLowerCase()).join(",")}
+            data-status={status}
+            data-empty={empty ? "true" : "false"}
           >
             <div class="section">
               <p class="meta">
@@ -95,19 +113,11 @@ export const PageList: QuartzComponent = ({ cfg, fileData, allFiles, limit, sort
               </div>
               <ul class="tags">
                 {tags.map((tag) => {
-                  const tagColor = getObsidianTagColor(tag)
-                  const tagStyle = tagColor
-                    ? {
-                        color: tagColor,
-                        border: `1px solid ${tagColor}66`,
-                        backgroundColor: `${tagColor}1f`,
-                      }
-                    : undefined
-
+                  const tagStyle = getTagStyleVars(tag)
                   return (
                     <li>
                       <a
-                        class="internal tag-link"
+                        class={tagStyle ? "internal tag-link themed-tag" : "internal tag-link"}
                         href={resolveRelative(fileData.slug!, `tags/${tag}` as FullSlug)}
                         style={tagStyle}
                       >

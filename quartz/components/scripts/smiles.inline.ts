@@ -104,6 +104,23 @@ function drawSmilesToCanvas(
   svgDrawer.svgWrapper.toCanvas(canvas, svgDrawer.opts.width, svgDrawer.opts.height)
 }
 
+function collapseSourceBlock(figure: HTMLElement, pre: HTMLElement) {
+  // Already collapsed? Just ensure it stays after .smiles-render.
+  const existingDetails = figure.querySelector("details.smiles-source")
+  if (existingDetails) {
+    figure.appendChild(existingDetails)
+    return
+  }
+
+  const details = document.createElement("details")
+  details.className = "smiles-source"
+  const summary = document.createElement("summary")
+  summary.textContent = "Show SMILES"
+  details.appendChild(summary)
+  details.appendChild(pre)
+  figure.appendChild(details)
+}
+
 function renderSmilesBlocks(api: SmilesDrawerApi) {
   const center = document.querySelector(".center")
   if (!center) return
@@ -115,13 +132,14 @@ function renderSmilesBlocks(api: SmilesDrawerApi) {
   const themeName = darkMode ? "dark" : "light"
 
   smilesBlocks.forEach((pre, index) => {
-    const code = pre.querySelector("code")
+    const preEl = pre as HTMLElement
+    const code = preEl.querySelector("code")
     if (!code) return
 
     const smiles = extractSmilesFromCodeBlock(code)
     if (!smiles) return
 
-    const figure = pre.closest("figure")
+    const figure = preEl.closest("figure") as HTMLElement | null
     if (!figure) return
 
     const existingOutput = figure.querySelector(".smiles-render")
@@ -137,7 +155,7 @@ function renderSmilesBlocks(api: SmilesDrawerApi) {
     canvas.width = 420
     canvas.height = 220
     output.appendChild(canvas)
-    figure.appendChild(output)
+    figure.insertBefore(output, figure.firstChild)
 
     const showError = (err: unknown) => {
       output.innerHTML = ""
@@ -145,6 +163,12 @@ function renderSmilesBlocks(api: SmilesDrawerApi) {
       fallback.className = "smiles-render-error"
       fallback.textContent = `Unable to render SMILES: ${smiles}`
       output.appendChild(fallback)
+      // Keep raw code block visible when rendering fails
+      const existingDetails = figure.querySelector("details.smiles-source")
+      if (existingDetails) {
+        figure.insertBefore(preEl, existingDetails)
+        existingDetails.remove()
+      }
       console.warn("[SMILES] render failed for input:", smiles, err)
     }
 
@@ -154,6 +178,7 @@ function renderSmilesBlocks(api: SmilesDrawerApi) {
         (tree) => {
           try {
             drawSmilesToCanvas(api, tree, canvas, themeName)
+            collapseSourceBlock(figure, preEl)
           } catch (err) {
             showError(err)
           }
@@ -177,3 +202,5 @@ async function initializeSmilesRendering() {
 
 document.addEventListener("nav", initializeSmilesRendering)
 document.addEventListener("themechange", initializeSmilesRendering)
+
+export {}

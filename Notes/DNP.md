@@ -1,6 +1,7 @@
 ---
 aliases:
-  - 2,4-Dinitrophenol
+  - '2,4-Dinitrophenol'
+status: draft
 created: 2024-01-27
 modified: 2026-04-23
 ---

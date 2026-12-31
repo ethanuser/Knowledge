@@ -1,5 +1,9 @@
 ---
-alias: Nuclear Magnetic Resonance, Nuclear Magnetic Resonance Spectroscopy, NMR Spectroscopy
+aliases:
+  - Nuclear Magnetic Resonance
+  - Nuclear Magnetic Resonance Spectroscopy
+  - NMR Spectroscopy
+status: solid
 created: 2023-08-29
 modified: 2026-04-15
 ---

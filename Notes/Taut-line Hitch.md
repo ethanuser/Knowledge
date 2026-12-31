@@ -1,7 +1,9 @@
 ---
+status: draft
 created: 2026-04-15
 modified: 2026-04-15
 ---
+#Skills
 ![Tautline Hitch - How to tie a Tautline Hitch](https://www.netknots.com/download_file/533/0)
 ## Steps
 1. Loop string around stick

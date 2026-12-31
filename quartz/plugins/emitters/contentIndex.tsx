@@ -17,6 +17,8 @@ export type ContentDetails = {
   links: SimpleSlug[]
   tags: string[]
   content: string
+  status?: string
+  isEmpty?: boolean
   richContent?: string
   date?: Date
   description?: string
@@ -40,6 +42,17 @@ const defaultOptions: Options = {
   includeEmptyFiles: true,
 }
 
+function isBodyEffectivelyEmpty(slug: FullSlug, text: string): boolean {
+  if (slug === "index" || slug.endsWith("/index")) return false
+  const cleaned = text
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0 && !/^(#[A-Za-z][A-Za-z0-9_/-]*\s*)+$/.test(line))
+    .join(" ")
+    .trim()
+  return cleaned.length === 0
+}
+
 function generateSiteMap(cfg: GlobalConfiguration, idx: ContentIndexMap): string {
   const base = cfg.baseUrl ?? ""
   const createURLEntry = (slug: SimpleSlug, content: ContentDetails): string => `<url>
@@ -47,6 +60,7 @@ function generateSiteMap(cfg: GlobalConfiguration, idx: ContentIndexMap): string
     ${content.date && `<lastmod>${content.date.toISOString()}</lastmod>`}
   </url>`
   const urls = Array.from(idx)
+    .filter(([, content]) => !content.isEmpty)
     .map(([slug, content]) => createURLEntry(simplifySlug(slug), content))
     .join("")
   return `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${urls}</urlset>`
@@ -64,6 +78,7 @@ function generateRSSFeed(cfg: GlobalConfiguration, idx: ContentIndexMap, limit?:
   </item>`
 
   const items = Array.from(idx)
+    .filter(([, content]) => !content.isEmpty)
     .sort(([_, f1], [__, f2]) => {
       if (f1.date && f2.date) {
         return f2.date.getTime() - f1.date.getTime()
@@ -103,7 +118,10 @@ export const ContentIndex: QuartzEmitterPlugin<Partial<Options>> = (opts) => {
       for (const [tree, file] of content) {
         const slug = file.data.slug!
         const date = getDate(ctx.cfg.configuration, file.data) ?? new Date()
-        if (opts?.includeEmptyFiles || (file.data.text && file.data.text !== "")) {
+        const rawText = file.data.text ?? ""
+        const empty = isBodyEffectivelyEmpty(slug, rawText)
+        const status = file.data.frontmatter?.status
+        if (opts?.includeEmptyFiles || !empty) {
           linkIndex.set(slug, {
             slug,
             filePath: file.data.relativePath!,
@@ -111,7 +129,9 @@ export const ContentIndex: QuartzEmitterPlugin<Partial<Options>> = (opts) => {
             aliases: file.data.frontmatter?.aliases ?? [],
             links: file.data.links ?? [],
             tags: file.data.frontmatter?.tags ?? [],
-            content: file.data.text ?? "",
+            content: rawText,
+            status: typeof status === "string" ? status : undefined,
+            isEmpty: empty,
             richContent: opts?.rssFullHtml
               ? escapeHTML(toHtml(tree as Root, { allowDangerousHtml: true }))
               : undefined,

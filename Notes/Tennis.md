@@ -1,7 +1,9 @@
 ---
+status: draft
 created: 2023-08-12
 modified: 2026-04-15
 ---
+#Skills #Health
 [Source: Wikihow](https://www.wikihow.com/Play-Tennis)
 # Parts of Court
 ![[Pasted image 20230912143407.png]]

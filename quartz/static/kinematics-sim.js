@@ -24,16 +24,17 @@
     var pxPerMeter = pathHeight / maxHeight
     var ballRadius = 12
 
+    var isDark = document.documentElement.getAttribute("saved-theme") === "dark"
     ctx.clearRect(0, 0, width, height)
 
-    ctx.strokeStyle = "rgba(50, 50, 50, 0.55)"
+    ctx.strokeStyle = isDark ? "rgba(210, 220, 235, 0.55)" : "rgba(50, 50, 50, 0.55)"
     ctx.lineWidth = 2
     ctx.beginPath()
     ctx.moveTo(leftPad, groundY)
     ctx.lineTo(width - rightPad, groundY)
     ctx.stroke()
 
-    ctx.fillStyle = "rgba(80, 80, 80, 0.7)"
+    ctx.fillStyle = isDark ? "rgba(200, 210, 225, 0.75)" : "rgba(80, 80, 80, 0.7)"
     ctx.fillText("ground", leftPad + 6, groundY - 8)
 
     var tRatio = state.duration > 0 ? state.currentTime / state.duration : 0
@@ -42,7 +43,7 @@
     var y = groundY - yMeters * pxPerMeter
     y = Math.min(y, groundY - ballRadius)
 
-    ctx.strokeStyle = "rgba(39, 110, 241, 0.35)"
+    ctx.strokeStyle = isDark ? "rgba(124, 179, 255, 0.55)" : "rgba(39, 110, 241, 0.35)"
     ctx.lineWidth = 2
     ctx.beginPath()
     for (var i = 0; i <= 80; i += 1) {
@@ -61,7 +62,7 @@
     ctx.arc(x, y, ballRadius, 0, Math.PI * 2)
     ctx.fill()
 
-    ctx.fillStyle = "rgba(20, 20, 20, 0.72)"
+    ctx.fillStyle = isDark ? "rgba(235, 240, 248, 0.85)" : "rgba(20, 20, 20, 0.72)"
     ctx.fillText("t = " + state.currentTime.toFixed(2) + " s", width - 120, 20)
   }
 
@@ -98,9 +99,14 @@
     return Math.max(maxHeight * 1.15, 2)
   }
 
+  var activeRenderFn = null
+
   function initKinematicsSimulation() {
     var root = document.getElementById("kinematics-sim")
-    if (!root) return
+    if (!root) {
+      activeRenderFn = null
+      return
+    }
     if (root.dataset.kinematicsBound === "true") return
 
     var playButton = document.getElementById("k-play")
@@ -207,6 +213,7 @@
     })
 
     root.dataset.kinematicsBound = "true"
+    activeRenderFn = renderFrame
     state.maxVisualHeight = computeVisualScale(state.y0, state.v0, state.a, state.duration)
     renderFrame()
   }
@@ -218,5 +225,11 @@
   }
 
   // Quartz SPA navigation morphs page content without full reload.
-  document.addEventListener("nav", initKinematicsSimulation)
+  if (!window.__kinematicsSimListenersAttached) {
+    window.__kinematicsSimListenersAttached = true
+    document.addEventListener("nav", initKinematicsSimulation)
+    document.addEventListener("themechange", function () {
+      if (activeRenderFn) activeRenderFn()
+    })
+  }
 })()

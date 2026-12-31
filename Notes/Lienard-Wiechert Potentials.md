@@ -1,4 +1,5 @@
 ---
+status: solid
 created: 2025-02-09
 modified: 2026-04-15
 ---
@@ -16,7 +17,7 @@ The potentials for a point charge $\displaystyle q$ moving at velocity $\display
 * $\displaystyle t_{r}$ is the [[retarded time]]
 * Use this equation to solve for $\displaystyle t_{r}$ and then plug it into the above equations
 ## $\displaystyle \vec{E}(\vec{r},t)=k \frac{q \mathscr{r}}{(\mathscr{\vec{r}}\cdot \vec{u})^{3}}[(c^{2}-v^{2})\vec{u}+\mathscr{\vec{r}}\times (\vec{u}\times \vec{a})]$
-* The first term reduces to [[coloumb's law]] when there is minimal velocity and acceleration
+* The first term reduces to [[Coulomb's Law|coloumb's law]] when there is minimal velocity and acceleration
 * The second term is the [[radiation field]]
 * $\displaystyle \vec{a}$ is the time rate of change of velocity $\displaystyle v$
 * $\displaystyle \vec{u}=c\mathscr{\hat{r}}-\vec{v}$

@@ -1,4 +1,5 @@
 ---
+status: draft
 created: 2025-02-09
 modified: 2026-04-15
 ---
@@ -11,4 +12,3 @@ In some machine learning algorithms, failing to normalize features results in th
 * $\displaystyle s_{d}$ is the [[standard error]] in $\displaystyle x$
 * This is the equivalent of the StandardScaler() in [[sklearn]]
 ## $\displaystyle x_{\text{normalized}}=\frac{x-x_{\text{max}}}{x_{\text{max}}-x_{\text{min}}}$
-* 

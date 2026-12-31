@@ -1,3 +1,8 @@
+---
+status: solid
+created: 2026-05-25
+modified: 2026-05-25
+---
 #Math 
 A statistical test used to determine if two conditions produce differing survival curves
 It works by applying a [[Chi-Squared Test]] across each time point of the [[survival curve]]

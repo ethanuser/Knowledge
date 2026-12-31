@@ -1,6 +1,118 @@
 @use "./base.scss";
+@use "./variables.scss" as *;
 
-// put your custom CSS here!
+// ---- Theme-aware Tag Pills (WCAG contrast in both Light and Dark mode) ----
+a.internal.tag-link.themed-tag {
+  --tag-color: var(--tag-color-light);
+  color: var(--tag-color);
+  border: 1px solid color-mix(in srgb, var(--tag-color) 42%, transparent);
+  background-color: color-mix(in srgb, var(--tag-color) 13%, transparent);
+}
+
+:root[saved-theme="dark"] a.internal.tag-link.themed-tag {
+  --tag-color: var(--tag-color-dark);
+  color: var(--tag-color);
+  border: 1px solid color-mix(in srgb, var(--tag-color) 45%, transparent);
+  background-color: color-mix(in srgb, var(--tag-color) 16%, transparent);
+}
+
+// ---- Subtle Note Status Chip ----
+.status-chip {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-family: var(--headerFont);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.14rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid var(--lightgray);
+  color: var(--gray);
+  background: transparent;
+}
+
+.status-chip.status-solid {
+  color: #266b20;
+  border-color: color-mix(in srgb, #266b20 40%, transparent);
+  background: color-mix(in srgb, #266b20 10%, transparent);
+}
+
+:root[saved-theme="dark"] .status-chip.status-solid {
+  color: #6bd968;
+  border-color: color-mix(in srgb, #6bd968 40%, transparent);
+  background: color-mix(in srgb, #6bd968 12%, transparent);
+}
+
+// ---- Dark Mode Code Block & Surface Elevation ----
+:root[saved-theme="dark"] {
+  pre,
+  figure[data-rehype-pretty-code-figure] pre {
+    background-color: #181c23 !important;
+    border: 1px solid var(--lightgray);
+  }
+
+  code:not(pre > code) {
+    background-color: #1d222c;
+    border: 1px solid var(--lightgray);
+  }
+
+  .graph > .graph-outer,
+  .global-graph-container {
+    background-color: #14171d;
+  }
+}
+
+// ---- Mobile Header Spacing ----
+@media all and ($mobile) {
+  .page > #quartz-body .sidebar.left {
+    gap: 0.75rem;
+  }
+}
+
+// ---- Math Headings & Display Formula Ergonomics ----
+article h1 .katex,
+article h2 .katex,
+article h3 .katex {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  display: inline-block;
+  vertical-align: middle;
+  padding: 0.15rem 0;
+}
+
+article .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.4rem 0;
+  margin: 0.75rem 0;
+}
+
+// ---- Mermaid Edge Label Readability ----
+pre.mermaid svg .edgeLabel {
+  background-color: var(--light) !important;
+  color: var(--dark) !important;
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+pre.mermaid svg .edgeLabel span,
+pre.mermaid svg .edgeLabel p {
+  color: var(--dark) !important;
+}
+
+// ---- Stub Banner ----
+.stub-banner {
+  margin: 1.25rem 0;
+  padding: 0.8rem 1rem;
+  border-left: 3px solid var(--secondary);
+  background: var(--highlight);
+  border-radius: 0 6px 6px 0;
+  font-size: 0.92rem;
+  color: var(--darkgray);
+}
+
+// ---- SMILES Renderer + Collapsible Source ----
 .smiles-render {
   margin-top: 0.75rem;
   border: 1px solid var(--lightgray);
@@ -8,6 +120,10 @@
   padding: 0.5rem;
   background: var(--light);
   overflow-x: auto;
+}
+
+:root[saved-theme="dark"] .smiles-render {
+  background: #181c23;
 }
 
 .smiles-render canvas {
@@ -21,6 +137,180 @@
   color: var(--darkgray);
   font-size: 0.9rem;
   text-align: center;
+}
+
+details.smiles-source,
+details.desmos-source {
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  color: var(--gray);
+
+  summary {
+    cursor: pointer;
+    user-select: none;
+    padding: 0.15rem 0;
+    &:hover {
+      color: var(--secondary);
+    }
+  }
+
+  pre {
+    margin-top: 0.35rem;
+  }
+}
+
+// ---- Desmos-Graph Plot Renderer ----
+.desmos-render {
+  margin: 0.75rem 0 0.25rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 8px;
+  padding: 0.5rem;
+  background: var(--light);
+  overflow: hidden;
+
+  canvas {
+    display: block;
+    margin: 0 auto;
+    height: auto;
+    cursor: crosshair;
+  }
+}
+
+:root[saved-theme="dark"] .desmos-render {
+  background: #181c23;
+}
+
+.desmos-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  justify-content: center;
+  margin-top: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--darkgray);
+}
+
+.desmos-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.desmos-legend-swatch {
+  width: 12px;
+  height: 3px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+// ---- Kinematics Simulator (moved out of Notes/Kinematics.md) ----
+#kinematics-sim {
+  border: 1px solid var(--lightgray);
+  border-radius: 10px;
+  padding: 1rem;
+  margin: 1rem 0;
+  background: var(--light);
+
+  .row,
+  .time-row {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 0.75rem;
+    align-items: center;
+    margin-bottom: 0.6rem;
+
+    @media all and ($mobile) {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
+  }
+
+  input[type="number"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.35rem 0.5rem;
+    border: 1px solid var(--lightgray);
+    border-radius: 6px;
+    background: var(--light);
+    color: var(--dark);
+  }
+
+  button {
+    margin-top: 0.4rem;
+    padding: 0.45rem 0.8rem;
+    cursor: pointer;
+    border: 1px solid var(--lightgray);
+    border-radius: 6px;
+    background: var(--light);
+    color: var(--dark);
+    font-family: inherit;
+    font-weight: 600;
+
+    &:hover {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+  }
+
+  .controls {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 0.3rem;
+  }
+
+  .time-row {
+    margin-top: 0.65rem;
+    margin-bottom: 0;
+  }
+}
+
+#kinematics-canvas-wrap {
+  margin: 0.8rem 0 0.6rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+#kinematics-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: linear-gradient(to bottom, #d9efff 0%, #f7fbff 70%, #f5f3ef 100%);
+}
+
+:root[saved-theme="dark"] #kinematics-canvas {
+  background: linear-gradient(to bottom, #162235 0%, #1b2433 70%, #242320 100%);
+}
+
+#k-time-slider {
+  width: 100%;
+}
+
+#kinematics-status {
+  margin-top: 0.7rem;
+  font-size: 0.95rem;
+  color: var(--darkgray);
+}
+
+#kinematics-output {
+  margin-top: 0.9rem;
+  padding: 0.7rem;
+  border-radius: 8px;
+  border: 1px solid var(--lightgray);
+  background: var(--highlight);
+  color: var(--dark);
+  font-family: var(--codeFont);
+  white-space: pre-wrap;
+}
+
+:root[saved-theme="dark"] #kinematics-sim {
+  background: #161a22;
+
+  input[type="number"],
+  button {
+    background: #1e2430;
+  }
 }
 
 // Match Obsidian-like flow: images inside paragraphs should break text below.

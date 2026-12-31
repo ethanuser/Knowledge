@@ -1,6 +1,7 @@
 ---
 aliases:
   - Nuclear Decay
+status: draft
 created: 2024-01-27
 modified: 2026-04-15
 ---
@@ -12,4 +13,3 @@ modified: 2026-04-15
 * [[Electron Capture]]
 * [[Radiation Pressure]]
 * [[Radiation Field]]
-* 

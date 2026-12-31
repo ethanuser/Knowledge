@@ -1,7 +1,8 @@
 ---
 aliases:
-  - Vygotsky's Theory of Cultural and Biosocial Development
+  - 'Vygotsky''s Theory of Cultural and Biosocial Development'
   - Cultural and Biosocial Development
+status: draft
 created: 2024-01-27
 modified: 2026-04-15
 ---

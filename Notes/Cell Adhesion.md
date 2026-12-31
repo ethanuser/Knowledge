@@ -1,8 +1,9 @@
 ---
+status: draft
 created: 2025-07-22
 modified: 2026-04-23
 ---
-**#Biology 
+#Biology 
 ## Connectors
 Going from apical to basal:
 * [[Tight Junctions]]

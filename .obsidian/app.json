@@ -14,6 +14,9 @@
     "plugins",
     "sitemap*.xml",
     "examples",
-    "node.js"
-  ]
+    "node.js",
+    ".quartz-public.nosync",
+    "node_modules.nosync"
+  ],
+  "attachmentFolderPath": "Assets/Images"
 }

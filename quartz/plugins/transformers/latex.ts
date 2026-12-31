@@ -26,18 +26,62 @@ interface MacroType {
   [key: string]: string | Args[]
 }
 
+const DEFAULT_KATEX_MACROS: MacroType = {
+  "\\cancelto": "\\overset{#1}{\\cancel{#2}}",
+}
+
+/**
+ * Rewrite MathJax-only LaTeX idioms (such as `\overset{\lower.5em\circ}{\mathrm{A}}`
+ * used in Obsidian for Angstrom) into KaTeX-compatible equivalents at build time
+ * without altering the user's source Markdown.
+ */
+function normalizeKatexSource(src: string): string {
+  let out = src.replace(/\\overset\{\\lower[^}]*\\circ\}\{\\mathrm\{A\}\}/g, "\\text{\\AA}")
+  // Put display-math delimiters on their own lines so remark-math parses
+  // Obsidian-style `## $$expr\n...\n$$` and `* $$` blocks cleanly without
+  // altering the user's source Markdown.
+  out = out.replace(
+    /^([ \t]*)(?:[*-][ \t]+)?\$\$([^\n$]+?)\n([\s\S]*?)\n?([ \t]*)\$\$([ \t]*(?:\^[A-Za-z0-9-]+)?)$/gm,
+    (_m, indent, first, mid, _endIndent, tail) => {
+      const body = [first, mid].filter((s) => s.trim().length > 0).join("\n")
+      const cleanedBody = body.replace(/\n[ \t]*\n/g, "\n")
+      return `${indent}\n$$\n${cleanedBody}\n$$\n${tail ? `${tail}\n` : ""}`
+    },
+  )
+  // Ensure list-item openers like `* $$` start display math on a new line
+  // (NOTE: `$$$$` emits two literal `$` chars in JS String.replace)
+  out = out.replace(/^([ \t]*)[*-][ \t]*\$\$[ \t]*$/gm, "$1\n$$$$")
+  return out
+}
+
 export const Latex: QuartzTransformerPlugin<Partial<Options>> = (opts) => {
   const engine = opts?.renderEngine ?? "katex"
-  const macros = opts?.customMacros ?? {}
+  const macros = { ...DEFAULT_KATEX_MACROS, ...(opts?.customMacros ?? {}) }
   return {
     name: "Latex",
+    textTransform(_ctx, src) {
+      if (engine === "katex") {
+        return normalizeKatexSource(src)
+      }
+      return src
+    },
     markdownPlugins() {
       return [remarkMath]
     },
     htmlPlugins() {
       switch (engine) {
         case "katex": {
-          return [[rehypeKatex, { output: "html", macros, ...(opts?.katexOptions ?? {}) }]]
+          return [
+            [
+              rehypeKatex,
+              {
+                output: "htmlAndMathml",
+                macros,
+                strict: "ignore",
+                ...(opts?.katexOptions ?? {}),
+              },
+            ],
+          ]
         }
         case "typst": {
           return [[rehypeTypst, opts?.typstOptions ?? {}]]

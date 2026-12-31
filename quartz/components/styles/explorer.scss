@@ -187,13 +187,14 @@ button.desktop-explorer {
     cursor: pointer;
     padding-left: 0;
     padding-right: 0;
-    display: flex;
+    display: inline-flex;
     align-items: center;
     font-family: var(--headerFont);
 
-    & span {
+    & span.folder-title {
       font-size: 0.95rem;
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
       color: var(--secondary);
       font-weight: $semiBoldWeight;
       margin: 0;
@@ -203,21 +204,63 @@ button.desktop-explorer {
   }
 }
 
-.folder-icon {
-  margin-right: 5px;
-  color: var(--secondary);
+.folder-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  padding: 2px;
+  margin-right: 3px;
   cursor: pointer;
-  transition: transform 0.3s ease;
-  backface-visibility: visible;
+  color: var(--secondary);
   flex-shrink: 0;
+  border-radius: 3px;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--tertiary);
+    background: var(--highlight);
+  }
 }
 
-li:has(> .folder-outer:not(.open)) > .folder-container > svg {
+.folder-icon {
+  color: currentColor;
+  transition: transform 0.25s ease;
+  backface-visibility: visible;
+  pointer-events: none;
+}
+
+li:has(> .folder-outer:not(.open)) > .folder-container .folder-icon {
   transform: rotate(-90deg);
 }
 
-.folder-icon:hover {
-  color: var(--tertiary);
+.folder-container div > a.folder-title {
+  display: inline-flex;
+  align-items: center;
+}
+
+.subject-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--tag-color-light, var(--gray));
+  margin-right: 0.4rem;
+  flex-shrink: 0;
+}
+
+:root[saved-theme="dark"] .subject-dot {
+  background: var(--tag-color-dark, var(--gray));
+}
+
+.folder-count {
+  display: inline-block;
+  margin-left: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--gray);
+  flex-shrink: 0;
 }
 
 .explorer {

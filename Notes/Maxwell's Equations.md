@@ -1,4 +1,5 @@
 ---
+status: draft
 created: 2023-08-20
 modified: 2026-04-15
 ---
@@ -19,6 +20,6 @@ $$
 * When electromagnetic forces are static/unchanging
 # In Materials 
 ## $$
-\begin{cases}\nabla\times\vec{E}=-\frac{\partial\vec{B}}{\partial t}\\\nabla\times\vec{H}=\vec{J_f}+\frac{\partial\vec{D}}{\partial t}\\\nabla\cdot\vec{D}=\rho_v\\\nabla\cdot\vec{B}=0\end{cases}\quad ,\begin{cases}\vec{D}=\epsilon\vec{E}\\\vec{B}=\mu\vec{H}\\\vec{J_f}=\sigma\vec{E}\end{cases} 
+\begin{cases}\nabla\times\vec{E}=-\frac{\partial\vec{B}}{\partial t}\\\nabla\times\vec{H}=\vec{J_f}+\frac{\partial\vec{D}}{\partial t}\\\nabla\cdot\vec{D}=\rho_f\\\nabla\cdot\vec{B}=0\end{cases}\quad ,\begin{cases}\vec{D}=\epsilon\vec{E}\\\vec{B}=\mu\vec{H}\\\vec{J_f}=\sigma\vec{E}\end{cases} 
 
 $$

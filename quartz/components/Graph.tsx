@@ -4,6 +4,7 @@ import script from "./scripts/graph.inline"
 import style from "./styles/graph.scss"
 import { i18n } from "../i18n"
 import { classNames } from "../util/lang"
+import { MAJOR_SUBJECTS, getTagStyleVars } from "../util/graphColors"
 
 export interface D3Config {
   drag: boolean
@@ -57,7 +58,7 @@ const defaultOptions: GraphOptions = {
     scale: 0.3,
     textFadeThreshold: 1,
     nodeSize: 2.25,
-    linkThickness: 3,
+    linkThickness: 1.2,
     repelForce: 1.3,
     centerForce: 1.5,
     linkForce: 0.4,
@@ -70,6 +71,8 @@ const defaultOptions: GraphOptions = {
     enableRadial: true,
   },
 }
+
+const LEGEND_SUBJECTS = MAJOR_SUBJECTS.slice(0, 10)
 
 export default ((opts?: Partial<GraphOptions>) => {
   const Graph: QuartzComponent = ({ displayClass, cfg }: QuartzComponentProps) => {
@@ -108,7 +111,44 @@ export default ((opts?: Partial<GraphOptions>) => {
           </button>
         </div>
         <div class="global-graph-outer">
-          <div class="global-graph-container" data-cfg={JSON.stringify(globalGraph)}></div>
+          <div class="global-graph-modal">
+            <div class="global-graph-hud">
+              <div class="global-graph-legend" role="group" aria-label="Filter graph by subject">
+                <button
+                  type="button"
+                  class="graph-legend-pill active"
+                  data-subject=""
+                >
+                  All
+                </button>
+                {LEGEND_SUBJECTS.map((subj) => (
+                  <button
+                    type="button"
+                    class="graph-legend-pill"
+                    data-subject={subj.toLowerCase()}
+                    style={getTagStyleVars(subj)}
+                  >
+                    <span class="legend-dot" />
+                    {subj}
+                  </button>
+                ))}
+              </div>
+              <div class="global-graph-actions">
+                <label class="graph-stub-toggle">
+                  <input type="checkbox" class="graph-hide-stubs" />
+                  Hide stubs
+                </label>
+                <button
+                  type="button"
+                  class="global-graph-close"
+                  aria-label="Close global graph"
+                >
+                  ×
+                </button>
+              </div>
+            </div>
+            <div class="global-graph-container" data-cfg={JSON.stringify(globalGraph)}></div>
+          </div>
         </div>
       </div>
     )

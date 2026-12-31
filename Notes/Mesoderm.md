@@ -1,4 +1,5 @@
 ---
+status: draft
 created: 2023-10-29
 modified: 2026-04-15
 ---
@@ -6,7 +7,7 @@ modified: 2026-04-15
 Develops into:
 1. [[Musculoskeletal System]]
 2. [[Circulatory System]]
-3. [[Excretory System]]
+3. [[Urinary System|Excretory System]]
 4. [[Gonads]]
 5. [[Adrenal Cortex]]
 ## Mnemonic

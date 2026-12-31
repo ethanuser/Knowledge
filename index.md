@@ -1,13 +1,19 @@
 ---
 title: Welcome
 ---
-Welcome to my digital garden! This is where I share my thoughts and keep track of things I'm learning.
+Welcome to my digital garden! This is where I share my thoughts and keep track of things I'm learning—mostly undergrad notes built to connect concepts and search them quickly.
+
 ## Latest Articles
-[My First Blog Post](Blog/First%20Blog%20Post.md)
-[[Are Stories Data or are Data Stories?]]
-[[Joke Repo]]
+* [[Joke Repo]]
+* [My First Blog Post](Blog/First%20Blog%20Post.md)
 
 ---
-## Knowledge Wiki
-I keep a web of technical notes and concepts I'm actively learning.
-[Explore Knowledge Wiki](Notes/Knowledge)
+## Explore by Subject
+Start from the [[Knowledge]] index, or jump straight into a subject hub:
+
+* **Physical Sciences & Math**: [[Physics]] · [[Math]] · [[Chemistry]]
+* **Life Sciences & Medicine**: [[Biology]] · [[Biochemistry]] · [[Medicine]]
+* **Computing & Engineering**: [[Computers]] · [[Engineering]]
+* **Social Sciences & Humanities**: [[Psychology]] · [[Economics]] · [[Philosophy]]
+
+[Browse All Notes](Notes/)

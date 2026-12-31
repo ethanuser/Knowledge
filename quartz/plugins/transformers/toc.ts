@@ -1,5 +1,5 @@
 import { QuartzTransformerPlugin } from "../types"
-import { Root } from "mdast"
+import { Root, PhrasingContent } from "mdast"
 import { visit } from "unist-util-visit"
 import { toString } from "mdast-util-to-string"
 import Slugger from "github-slugger"
@@ -24,6 +24,28 @@ interface TocEntry {
   slug: string // this is just the anchor (#some-slug), not the canonical slug
 }
 
+/**
+ * Serialize heading children while preserving inlineMath delimiters ($...$)
+ * so TableOfContents.tsx can render ONLY math segments via KaTeX without
+ * breaking mixed prose + math headings.
+ */
+function serializeHeadingWithMath(nodes: PhrasingContent[]): string {
+  return nodes
+    .map((child: any) => {
+      if (child.type === "inlineMath" && typeof child.value === "string") {
+        return `$${child.value}$`
+      }
+      if (child.type === "math" && typeof child.value === "string") {
+        return `$$${child.value}$$`
+      }
+      if (Array.isArray(child.children)) {
+        return serializeHeadingWithMath(child.children)
+      }
+      return toString(child)
+    })
+    .join("")
+}
+
 const slugAnchor = new Slugger()
 export const TableOfContents: QuartzTransformerPlugin<Partial<Options>> = (userOpts) => {
   const opts = { ...defaultOptions, ...userOpts }
@@ -40,12 +62,13 @@ export const TableOfContents: QuartzTransformerPlugin<Partial<Options>> = (userO
               let highestDepth: number = opts.maxDepth
               visit(tree, "heading", (node) => {
                 if (node.depth <= opts.maxDepth) {
-                  const text = toString(node)
+                  const plainText = toString(node)
+                  const displayText = serializeHeadingWithMath(node.children as PhrasingContent[])
                   highestDepth = Math.min(highestDepth, node.depth)
                   toc.push({
                     depth: node.depth,
-                    text,
-                    slug: slugAnchor.slug(text),
+                    text: displayText,
+                    slug: slugAnchor.slug(plainText),
                   })
                 }
               })

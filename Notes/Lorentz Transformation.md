@@ -1,6 +1,7 @@
 ---
 aliases:
   - Boost Transformation
+status: solid
 created: 2024-01-27
 modified: 2026-04-15
 ---
@@ -61,7 +62,6 @@ z
 		0 & 1 & 0\\
 		0 & 0 & 1
 		\end{bmatrix}$$
-* 
 ## $$g_\text{hyperbolic} = \begin{bmatrix}
 		1 & 0 & 0 & 0\\
 		0 & -1 & 0 & 0\\
@@ -83,7 +83,6 @@ z
 		y\\
 		z
 		\end{bmatrix} = (ct)^2 - (x^2 + y^2 + z^2)$$
-* 
 ## $$\phi = \begin{bmatrix}
 		\omega / c & k_x & k_y & k_z
 		\end{bmatrix} g_\text{hyperbolic}
@@ -93,8 +92,6 @@ z
 		y\\
 		z
 		\end{bmatrix} = \omega t - \vec k \cdot \vec r$$
-* 
 ## $$k = \begin{bmatrix}
 			\omega / c, k_x, k_y, k_z
 			\end{bmatrix}$$
-* 

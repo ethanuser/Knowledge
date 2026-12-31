@@ -1,4 +1,5 @@
 ---
+status: solid
 created: 2024-01-27
 modified: 2026-04-15
 ---
@@ -9,7 +10,7 @@ modified: 2026-04-15
 * [[Electric Field of Plane]]
 ## $\displaystyle \vec{E}(\mathscr{r}\vec{})=k\sum_{i} \frac{q_{i}}{\lvert \vec{\mathscr{r}_{i}}\rvert^{3}}\vec{\mathscr{r}_{i}}$
 ## $\displaystyle \vec{E}=k\int \frac{1}{\mathscr{r}^{2}}\hat{\mathscr{r}} \, \mathrm{d}q$
-* $\displaystyle k$ is the [[Coloumb Constant]]
+* $\displaystyle k$ is the [[Coulomb Constant]]
 * [[Separation Vector]]
 ## $\displaystyle \vec{E}=k\int \frac{\lambda}{\mathscr{r}^{2}}\hat{\mathscr{r}} \, \mathrm{d}l$
 * Electric field of line charge

@@ -1,4 +1,6 @@
 ---
+status: stub
+draft: true
 created: 2023-10-09
 modified: 2026-04-15
 ---

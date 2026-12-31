@@ -1,4 +1,5 @@
 ---
+status: draft
 created: 2023-10-29
 modified: 2026-04-15
 ---
@@ -9,4 +10,3 @@ modified: 2026-04-15
 * [[Choice Reaction Time]]
 ## Effectors
 * [Paper discussing effectors](https://www.sciencebuddies.org/Files/16478/4/clemson.rt.pdf)
-* 

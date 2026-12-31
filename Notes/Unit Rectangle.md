@@ -3,6 +3,7 @@ aliases:
   - Boxcar Window
   - Dirichlet Window
   - Unit Box
+status: draft
 created: 2025-07-22
 modified: 2026-04-15
 ---
@@ -22,4 +23,3 @@ $$
 * $\displaystyle \Delta$ is the rectangle width
 ## $\displaystyle \mathcal{F}[\text{rect}(t/T)]=T\text{ sinc}(\omega T /2\omega)$
 * [[Fourier Transform]] of rect function is [[Sinc Function]]
-* 

@@ -1,5 +1,7 @@
 ---
-alias: Bulbourethral Gland
+aliases:
+  - Bulbourethral Gland
+status: stub
 created: 2023-09-16
 modified: 2026-04-15
 ---

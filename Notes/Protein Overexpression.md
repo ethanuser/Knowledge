@@ -1,4 +1,5 @@
 ---
+status: draft
 created: 2025-02-09
 modified: 2026-04-15
 ---
@@ -15,4 +16,3 @@ modified: 2026-04-15
 		* Vitamins
 		* Metal ions
 		* Screening agent (e.g. ampicilllin)
-* 

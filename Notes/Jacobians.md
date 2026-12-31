@@ -1,11 +1,12 @@
 ---
-aliases: Jacobian
+aliases:
+  - Jacobian
+status: solid
 created: 2024-01-27
 modified: 2026-04-15
 ---
 #Math
 ## Topics
-* 
 ## $$
 J = \left\lvert  \frac{ \partial (x,y) }{ \partial (u,v) }  \right\rvert =\begin{bmatrix}
 \frac{ \partial x }{ \partial u } & \frac{ \partial x }{ \partial v } \\

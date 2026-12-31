@@ -7,11 +7,27 @@ export const sharedPageComponents: SharedLayout = {
   header: [],
   afterBody: [
     Component.ConditionalRender({
+      condition: (page) => page.fileData.slug === "index",
+      component: Component.RandomNote(),
+    }),
+    Component.ConditionalRender({
+      condition: (page) => page.fileData.slug === "index",
+      component: Component.RecentNotes({
+        title: "Recently Updated",
+        limit: 8,
+        showTags: true,
+        filter: (f) =>
+          !f.slug?.startsWith("tags/") &&
+          f.slug !== "index" &&
+          (f.text?.trim().length ?? 0) > 60,
+      }),
+    }),
+    Component.ConditionalRender({
       condition: (page) => page.fileData.frontmatter?.tags?.includes("blog") ?? false,
       component: Component.Comments({
         provider: "giscus",
         options: {
-          // You must configure these options using giscus.app 
+          // You must configure these options using giscus.app
           // linking it to a public GitHub repository.
           repo: "ethanuser/Knowledge",
           repoId: "R_kgDOKGiROQ",
@@ -65,6 +81,7 @@ export const defaultContentPageLayout: PageLayout = {
       },
       globalGraph: {
         showTags: false,
+        linkThickness: 1.2,
       },
     }),
     Component.DesktopOnly(Component.TableOfContents()),
@@ -72,7 +89,7 @@ export const defaultContentPageLayout: PageLayout = {
   ],
 }
 
-// components for pages that display lists of pages  (e.g. tags or folders)
+// components for pages that display lists of pages (e.g. tags or folders)
 export const defaultListPageLayout: PageLayout = {
   beforeBody: [Component.Breadcrumbs(), Component.ArticleTitle(), Component.ContentMeta()],
   left: [

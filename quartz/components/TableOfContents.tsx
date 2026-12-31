@@ -3,6 +3,7 @@ import legacyStyle from "./styles/legacyToc.scss"
 import modernStyle from "./styles/toc.scss"
 import { classNames } from "../util/lang"
 import katex from "katex"
+import "katex/contrib/mhchem"
 
 // @ts-ignore
 import script from "./scripts/toc.inline"
@@ -18,21 +19,73 @@ const defaultOptions: Options = {
   layout: "modern",
 }
 
-let numTocs = 0
+const TOC_KATEX_MACROS: Record<string, string> = {
+  "\\cancelto": "\\overset{#1}{\\cancel{#2}}",
+}
 
-function renderTocEntryText(text: string) {
-  const trimmed = text.trim()
-  const looksLikeLatex = /\\|[_^{}]|\\left|\\right|\\frac|\\int|\\sum|\\delta|\\nabla/.test(trimmed)
-  if (!looksLikeLatex) {
-    return text
-  }
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;")
+}
 
-  return katex.renderToString(trimmed, {
+function normalizeKatexSource(src: string): string {
+  return src.replace(/\\overset\{\\lower[^}]*\\circ\}\{\\mathrm\{A\}\}/g, "\\text{\\AA}")
+}
+
+function renderMathSegment(expr: string): string {
+  const cleaned = normalizeKatexSource(expr.trim())
+  return katex.renderToString(cleaned, {
+    output: "htmlAndMathml",
     throwOnError: false,
     strict: "ignore",
     displayMode: false,
+    macros: TOC_KATEX_MACROS,
   })
 }
+
+function renderTocEntryHtml(text: string): { isHtml: boolean; value: string } {
+  const trimmed = text.trim()
+
+  // Mixed prose + inline/display math headings preserve $...$ delimiters from toc.ts.
+  if (trimmed.includes("$")) {
+    const parts: string[] = []
+    const mathRe = /\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g
+    let lastIndex = 0
+    let match: RegExpExecArray | null
+    let foundMath = false
+
+    while ((match = mathRe.exec(trimmed)) !== null) {
+      foundMath = true
+      if (match.index > lastIndex) {
+        parts.push(escapeHtml(trimmed.slice(lastIndex, match.index)))
+      }
+      const expr = match[1] ?? match[2] ?? ""
+      parts.push(renderMathSegment(expr))
+      lastIndex = mathRe.lastIndex
+    }
+
+    if (foundMath) {
+      if (lastIndex < trimmed.length) {
+        parts.push(escapeHtml(trimmed.slice(lastIndex)))
+      }
+      return { isHtml: true, value: parts.join("") }
+    }
+  }
+
+  // Fallback for pure LaTeX headings without delimiters
+  const looksLikeLatex = /\\|[_^{}]|\\left|\\right|\\frac|\\int|\\sum|\\delta|\\nabla/.test(trimmed)
+  if (looksLikeLatex) {
+    return { isHtml: true, value: renderMathSegment(trimmed) }
+  }
+
+  return { isHtml: false, value: text }
+}
+
+let numTocs = 0
 
 export default ((opts?: Partial<Options>) => {
   const layout = opts?.layout ?? defaultOptions.layout
@@ -76,12 +129,15 @@ export default ((opts?: Partial<Options>) => {
           class={fileData.collapseToc ? "collapsed toc-content" : "toc-content"}
         >
           {fileData.toc.map((tocEntry) => {
-            const rendered = renderTocEntryText(tocEntry.text)
-            const isLatex = rendered !== tocEntry.text
+            const rendered = renderTocEntryHtml(tocEntry.text)
             return (
               <li key={tocEntry.slug} class={`depth-${tocEntry.depth}`}>
                 <a href={`#${tocEntry.slug}`} data-for={tocEntry.slug}>
-                  {isLatex ? <span dangerouslySetInnerHTML={{ __html: rendered }} /> : tocEntry.text}
+                  {rendered.isHtml ? (
+                    <span dangerouslySetInnerHTML={{ __html: rendered.value }} />
+                  ) : (
+                    rendered.value
+                  )}
                 </a>
               </li>
             )
@@ -105,12 +161,15 @@ export default ((opts?: Partial<Options>) => {
         </summary>
         <ul>
           {fileData.toc.map((tocEntry) => {
-            const rendered = renderTocEntryText(tocEntry.text)
-            const isLatex = rendered !== tocEntry.text
+            const rendered = renderTocEntryHtml(tocEntry.text)
             return (
               <li key={tocEntry.slug} class={`depth-${tocEntry.depth}`}>
                 <a href={`#${tocEntry.slug}`} data-for={tocEntry.slug}>
-                  {isLatex ? <span dangerouslySetInnerHTML={{ __html: rendered }} /> : tocEntry.text}
+                  {rendered.isHtml ? (
+                    <span dangerouslySetInnerHTML={{ __html: rendered.value }} />
+                  ) : (
+                    rendered.value
+                  )}
                 </a>
               </li>
             )

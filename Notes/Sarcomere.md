@@ -1,4 +1,5 @@
 ---
+status: draft
 created: 2025-02-09
 modified: 2026-04-23
 ---
@@ -7,7 +8,7 @@ modified: 2026-04-23
 * Z-line
 * I-band: actin, no myosin
 * A-band: myosin
-* H-band: myosin, no actin
+* H-zone: myosin, no actin
 * M-line:
 ### Mnemonic
 Zebras In Africa Hate Me

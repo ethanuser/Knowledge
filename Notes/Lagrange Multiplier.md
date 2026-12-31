@@ -1,8 +1,9 @@
 ---
+status: solid
 created: 2023-10-29
 modified: 2026-04-15
 ---
- #Math 
+#Math 
 A way to find extrema when constraints are applied
 [Geometric Intuition](https://www.youtube.com/watch?v=8mjcnxGMwFo)
 
@@ -28,7 +29,6 @@ g=0
 		* $\displaystyle y=2\lambda x$
 		* $\displaystyle x=2\lambda y$
 		* $\displaystyle x^{2}+y^{2}=1$
-	* 
 	* $\displaystyle y=2\lambda x=2\lambda(2\lambda y)$
 	* $\displaystyle  y(1-4\lambda ^{2})=0$
 	* $\displaystyle y=0$ or $\displaystyle \lambda=\pm \frac{1}{2}$

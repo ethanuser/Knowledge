@@ -45,16 +45,31 @@ ul.toc-content.overflow {
   padding: 0;
   max-height: calc(100% - 2rem);
   overscroll-behavior: contain;
-  list-style: none;
 
   & > li > a {
     color: var(--dark);
-    opacity: 0.35;
+    opacity: 0.6;
     transition:
-      0.5s ease opacity,
+      0.3s ease opacity,
       0.3s ease color;
+    line-height: 1.45;
+    display: inline-block;
+    max-width: 100%;
     &.in-view {
-      opacity: 0.75;
+      opacity: 1;
+      color: var(--secondary);
+    }
+    &:hover {
+      opacity: 1;
+    }
+
+    & .katex {
+      font-size: 0.88em;
+      max-width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      display: inline-block;
+      vertical-align: middle;
     }
   }
 

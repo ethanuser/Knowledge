@@ -6,7 +6,7 @@ modified: 2026-5-25
 
 <p align="center">
   <img src="Pasted image 20260524133342.png" width="30%">
-  <i>Corn cheese (콘치즈) is my favorite appetizer. It's much of like my sense of humor: corny and cheesy.</i>
+  <i>Corn cheese (콘치즈) is my favorite appetizer. It's much like my sense of humor: corny and cheesy.</i>
 </p>
 Over the years, I've developed a collection of experimental jokes. The jokes here are the kind I'd conceptualize in the shower but not the kind I'd share with friends (they're rather niche and tend toward being pathologically tedious). My often wandering brain often generates parodies, literal extensions, or subversions of existing idioms and phrases. 
 
@@ -15,15 +15,24 @@ Occasionally, these culminate in the creation of amusement: a joke.
 I hope you find these bits funny, though they may not be everyone’s cup of cheese.
 ## Expanders
 
+>[!quote]- A picture is worth a thousand words...  
+>A video is a thousand of picture
+>A movie is just a long video
+>The book is better than the movie
+>And you learn more from doing than reading
+>So—actions speak volumes!
+>
+>Yet here I am, using words to explain why they’re inferior.
+
 >[!quote]-  <span style="font-family: cursive;font-size:20px">They say failure builds character...</span>
 ></span><span style="font-family: Comic Sans MS;font-size: 18px">And the characters built different probably failed a lot 🤔</span>
->>[!question]  Explanation
+>>[!question]-  Explanation
 >>>[!quote] [“Analyzing humor is like dissecting a frog. Few people are interested and the frog dies of it.”—E. B. White](https://www.bookbrowse.com/quotes/detail/index.cfm/quote_number/435/analyzing-humor-is-like-dissecting-a-frog-few-people-are-interested-and-the-frog-dies-of-it)
 >>You expanded this explanation, so I assume you're also a nerd? Here's the autopsy: this joke goofily extends a clichéd colloquial idiom with the silly [built different](https://knowyourmeme.com/memes/built-different) meme. I love it when idioms are sacrilegiously misappropriated, especially by memes
 
 >[!quote]- I thought I had imposter's syndrome...
 >Turns out I was faking it. What a *fraud*.
->>[!question]  Explanation
+>>[!question]-  Explanation
 >>One of my favorite kinds of jokes: the self-contradictory self-reference.
 >>One of my favorite TV shows, Xavier Renegade Angel, exploits this a lot:
 >>>[!example]-
@@ -98,33 +107,23 @@ I hope you find these bits funny, though they may not be everyone’s cup of che
 >
 >The nutritionist recommends you drink [8 of these a day](https://www.uhhospitals.org/blog/articles/2024/01/can-you-drink-too-much-water).  
 >The capitalist tries to sell the glass to the nutritionist.  
->The anarchist drinks the glass and disputes the concept of ownership with the capitalist.  
+>The anarchist drinks and smashes the glass, disputing the concept of ownership with the capitalist. 
 >The cop tells the anarchist to put down the remaining glass shards.
 >
 >The blind man doesn't see the glass, but hears the commotion.  
 >The deaf man sees the glass but doesn't hear the commotion.  
 >The solipsist sees and hears the glass and the commotion but does not believe any of them exist.  
 >The rationalist sees the shards and proves that the glass is no longer intact.  
->The Bayesian updates his prior against leaving philosophers near drinkware.
 >
 >The linguist points out that everyone keeps saying “glass” even though it is now technically a puddle and several shards.  
 >The absurdist laughs at the commotion and asks for another glass.  
 >The postmodernist questions whether “full” and “empty” are just binaries invented by Big Cup.  
->The meta-philosopher asks whether you’re half done with this format yet.
+>The comedian asks whether you’re half done with this format yet.
 
 >[!quote]- Tongue Rap
 >Tongue's so sharp I slice enemies with words so curt
 >Tongue's so sharp that tongue-in-cheek jokes hurt
 >*ouch!*
-
->[!quote]- A picture is worth a thousand words.  
->A video is a thousand pictures.  
->A movie is a long video.  
->The book is better than the movie.  
->And you learn more from doing than reading.  
->So actions speak volumes
->
->Yet here I am, using words to explain why they’re inferior.
 
 >[!quote]- Binaries
 >A: People either think in binaries or they don’t.  
@@ -133,6 +132,11 @@ I hope you find these bits funny, though they may not be everyone’s cup of che
 >[!quote]- Knowing more or less
 >A: The more you know, the less you know
 >B: You must be a genius then
+
+>[!quote]- Yo momma so unoriginal,
+>that she probably makes yo momma jokes
+
+
 ## Half-baked phrases
 
 | Entry                                                   | Context                                                                                                                                                                                                                                 |
@@ -143,3 +147,4 @@ I hope you find these bits funny, though they may not be everyone’s cup of che
 | I think, therefore I am. I overthink, therefore...am I? | De Carte                                                                                                                                                                                                                                |
 | Dynasty's die nasty                                     | Usually they do                                                                                                                                                                                                                         |
 | A chase worth dreaming is a dream worth chasing         |                                                                                                                                                                                                                                         |
+Tangent: [[What are the Joke Analogues for Emotions Other Than Joy]]

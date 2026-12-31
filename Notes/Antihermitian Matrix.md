@@ -1,4 +1,5 @@
 ---
+status: draft
 created: 2023-10-29
 modified: 2026-04-15
 ---
@@ -6,4 +7,4 @@ modified: 2026-04-15
 ## Topics
 * [[Hermitian Matrix]]
 ## $\displaystyle \mathbf{A}^{H}=-\mathbf{A},-a_{ij}=\bar{a}_{ji}$
-* A matrix is hermitian if satisfies the above property
+* A matrix is anti-Hermitian (skew-Hermitian) if it satisfies the above property
